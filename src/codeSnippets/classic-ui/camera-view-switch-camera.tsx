@@ -17,11 +17,7 @@ export default function BarcodeScanner() {
       onBarcodeScannerResult={(result: BarcodeItem[]) => {
         console.log(result);
       }}
-      contentContainerStyle={{
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        paddingBottom: 48,
-      }}
+      contentContainerStyle={{ justifyContent: 'flex-end' }}
     >
       <Button
         title="Switch camera"

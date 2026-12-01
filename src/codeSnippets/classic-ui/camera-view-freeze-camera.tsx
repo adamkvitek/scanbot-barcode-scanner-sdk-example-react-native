@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { Button } from 'react-native';
 import {
   BarcodeItem,
@@ -8,30 +8,17 @@ import {
 
 export default function BarcodeScanner() {
   const cameraViewRef = useRef<ScanbotBarcodeCameraViewHandle>(null);
-  const [frozen, setFrozen] = useState(false);
-
-  const toggleFreeze = () => {
-    if (frozen) {
-      cameraViewRef.current?.unfreezeCamera();
-    } else {
-      cameraViewRef.current?.freezeCamera();
-    }
-    setFrozen(!frozen);
-  };
 
   return (
-    <ScanbotBarcodeCameraView
-      ref={cameraViewRef}
-      onBarcodeScannerResult={(result: BarcodeItem[]) => {
-        console.log(result);
-      }}
-      contentContainerStyle={{
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        paddingBottom: 48,
-      }}
-    >
-      <Button title={frozen ? 'Unfreeze' : 'Freeze'} onPress={toggleFreeze} />
-    </ScanbotBarcodeCameraView>
+    <>
+      <ScanbotBarcodeCameraView
+        ref={cameraViewRef}
+        onBarcodeScannerResult={(result: BarcodeItem[]) => {
+          console.log(result);
+        }}
+      />
+      <Button title="Freeze" onPress={() => cameraViewRef.current?.freezeCamera()} />
+      <Button title="Unfreeze" onPress={() => cameraViewRef.current?.unfreezeCamera()} />
+    </>
   );
 }
